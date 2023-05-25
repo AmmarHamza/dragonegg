@@ -6,7 +6,6 @@ using TMPro;
 
 public class GameManager : MonoBehaviour
 {
-    static public bool clean = true;
     public Slider loveSlider;
     public Slider cleanSlider;
     public Slider foodSlider;
@@ -18,7 +17,8 @@ public class GameManager : MonoBehaviour
     public GameObject DragonAsleep;
     public GameObject DragonEating;
     public TextMeshProUGUI budget;
-    float coins = -10;
+    public GameObject sandwich;
+    float coins;
     // Start is called before the first frame update
     void Start()
     {
@@ -27,40 +27,41 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (cleanSlider.value < 0.5f)
+        // If the dragon's eating, show the open mouth.
+        if (cleanSlider.value > 0.5 && sandwich.activeInHierarchy)
         {
-            clean = false;
-            print("dirty");
-        }
-        else
-        {
-            clean = true;
-            print("clean");
-        }
-
-        if (clean == false)
-        {
-            print("dirtyDragon");
-            DragonDirty.SetActive(true);
-            DragonSad.SetActive(false);
             DragonNeutral.SetActive(false);
-            DragonAsleep.SetActive(false);
-            DragonEating.SetActive(false);
+            DragonEating.SetActive(true);
+            DragonSad.SetActive(false);
         }
-        else if(loveSlider.value < 0.5f && foodSlider.value < 0.5f && playSlider.value < 0.5f && sleepSlider.value < 0.5f)
+        // If the dragon's not eating and the stats are below average, show the sad dragon.
+        else if (!DragonDirty.activeInHierarchy && !sandwich.activeInHierarchy && (foodSlider.value < 0.5 || loveSlider.value < 0.5 || playSlider.value < 0.5 ||sleepSlider.value < 0.5))
         {
-            print("sadDragon");
-            DragonDirty.SetActive(false);
+            DragonEating.SetActive(false);
             DragonSad.SetActive(true);
-            DragonDirty.SetActive(false);
-            DragonAsleep.SetActive(false);
-            DragonEating.SetActive(false);
         }
-
-        if(loveSlider.value == loveSlider.maxValue && foodSlider.value == foodSlider.maxValue && playSlider.value == playSlider.maxValue && sleepSlider.value == sleepSlider.maxValue)
+        // If the dragon is not clean, show the dirty dragon.
+        if (cleanSlider.value < 0.5)
         {
-            coins += 10;
+            DragonDirty.SetActive(true);
+        }
+        // If all stats are full, get 10 coins.
+        if (loveSlider.value == loveSlider.maxValue && foodSlider.value == foodSlider.maxValue && playSlider.value == playSlider.maxValue && sleepSlider.value == sleepSlider.maxValue)
+        {
+            coins = 10;
             budget.text = coins.ToString();
+        }
+        // If the dragon is sleeping, don't let any other dragon appear.
+        if (DragonAsleep.activeInHierarchy)
+        {
+            DragonNeutral.SetActive(false);
+            DragonEating.SetActive(false);
+            DragonSad.SetActive(false);
+        }
+        // If all stats are above average and the dragon is awake, show neutral dragon.
+        if(foodSlider.value > 0.5 && loveSlider.value > 0.5 && playSlider.value > 0.5 && sleepSlider.value > 0.5 && cleanSlider.value > 0.5 && !DragonAsleep.activeInHierarchy)
+        {
+            DragonNeutral.SetActive(true);
         }
     }
 }

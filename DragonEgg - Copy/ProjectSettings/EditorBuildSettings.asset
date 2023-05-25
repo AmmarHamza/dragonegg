@@ -6,21 +6,30 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/MainMenuEnglish.unity
+    path: Assets/Scenes/MainMenu/MainMenuEnglish.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
-    path: Assets/Scenes/EggChoice.unity
+    path: Assets/Scenes/EggChoice/EggChoiceEnglish.unity
     guid: a135c76c8cad73843b334176b3063354
   - enabled: 1
-    path: Assets/Scenes/GreenDragon.unity
+    path: Assets/Scenes/Dragons/GreenDragon.unity
     guid: a3ed9b2c0c227f94c80252e35f6a59dd
   - enabled: 1
-    path: Assets/Scenes/Settings.unity
+    path: Assets/Scenes/MainMenu/MainMenuRussian.unity
+    guid: 1ae40fb8f69a27f4a9f7d9a8066af86d
+  - enabled: 1
+    path: Assets/Scenes/Settings/SettingsEnglish.unity
     guid: 617d3632055190743b8b0467851c7904
   - enabled: 1
-    path: Assets/Scenes/BlueDragon.unity
+    path: Assets/Scenes/Settings/SettingsRussian.unity
+    guid: 2009bb0a780d2ba4c9ae45367fab6d79
+  - enabled: 1
+    path: Assets/Scenes/EggChoice/EggChoiceRussian.unity
+    guid: 5d45837dd2da8fc49afcaa8bdf1d13fd
+  - enabled: 1
+    path: Assets/Scenes/Dragons/BlueDragon.unity
     guid: d125bfaaef95efb4a85acb8223b8447e
   - enabled: 1
-    path: Assets/Scenes/RedDragon.unity
+    path: Assets/Scenes/Dragons/RedDragon.unity
     guid: d514707f4939a8446bf278070675e7d1
   m_configObjects: {}

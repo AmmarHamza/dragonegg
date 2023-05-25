@@ -18,11 +18,7 @@ public class LoveBarBehaviour : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (loving == false)
-        {
-            slider.value -= speed * Time.deltaTime;
-        }
-        else
+        if (loving == true)
         {
             slider.value += speed * Time.deltaTime;
         }

@@ -19,11 +19,7 @@ public class PlayBarBehaviour : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (playing == false)
-        {
-            slider.value -= speed * Time.deltaTime;
-        }
-        else
+        if (playing == true)
         {
             slider.value += speed * Time.deltaTime;
         }

@@ -8,8 +8,8 @@ public class SleepBarBehaviour : MonoBehaviour
     public float speed;
     Slider slider;
     public GameObject DragonAsleep;
-    public GameObject DragonNeutral;
     static public bool sleeping;
+    public Slider cleanSlider;
     // Start is called before the first frame update
     void Start()
     {
@@ -19,28 +19,22 @@ public class SleepBarBehaviour : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (sleeping == false)
-        {
-            slider.value -= speed * Time.deltaTime;
-        }
-        else
+        if (sleeping == true)
         {
             slider.value += speed * Time.deltaTime;
         }
     }
     public void FillBar()
     {
-        if(PlayBarBehaviour.playing == false)
+        if(PlayBarBehaviour.playing == false && cleanSlider.value > 0.5f)
         {
             DragonAsleep.SetActive(true);
-            DragonNeutral.SetActive(false);
             sleeping = true;
         }
     }
     public void StopSleeping()
     {
         DragonAsleep.SetActive(false);
-        DragonNeutral.SetActive(true);
         sleeping = false;
     }
 }

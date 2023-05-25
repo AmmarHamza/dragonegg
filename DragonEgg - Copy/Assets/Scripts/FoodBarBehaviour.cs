@@ -10,20 +10,21 @@ public class FoodBarBehaviour : MonoBehaviour
     public float increaseFraction;
     public GameObject sandwich;
     BoxCollider2D sandwichCollider;
-    public GameObject DragonNeutral;
-    public GameObject DragonEating;
     public Transform mouth;
+    bool fed;
     // Start is called before the first frame update
     void Start()
     {
         slider = GetComponent<Slider>();
         sandwichCollider = sandwich.GetComponent<BoxCollider2D>();
     }
-
-    // Update is called once per frame
     void Update()
     {
-        slider.value -= speed * Time.deltaTime;
+        if (fed == true)
+        {
+            slider.value += increaseFraction;
+            fed = false;
+        }
     }
     public void FillBar()
     {
@@ -31,14 +32,10 @@ public class FoodBarBehaviour : MonoBehaviour
         {
             sandwich.SetActive(true);
             sandwich.transform.position = Input.mousePosition;
-            DragonEating.SetActive(true);
-            DragonNeutral.SetActive(false);
             if (sandwichCollider.OverlapPoint(mouth.position))
             {
+                fed = true;
                 sandwich.SetActive(false);
-                DragonEating.SetActive(false);
-                DragonNeutral.SetActive(true);
-                slider.value += slider.value + increaseFraction;
             }
         }
     }

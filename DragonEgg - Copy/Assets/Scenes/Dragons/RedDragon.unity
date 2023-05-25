@@ -555,7 +555,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 0
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -571,9 +571,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2745afec35d086489f2a6da70925287, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 0.01
+  speed: 0.1
   DragonAsleep: {fileID: 1455177009}
-  DragonNeutral: {fileID: 2045528761}
+  cleanSlider: {fileID: 1795125021}
 --- !u!1 &349214103
 GameObject:
   m_ObjectHideFlags: 0
@@ -939,7 +939,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 0
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -955,7 +955,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b78ed17693ad3a74cb4c4119a51e2116, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 0.01
+  speed: 0.1
   ball: {fileID: 232578276}
   ballStartPosition: {fileID: 1642658111}
 --- !u!1 &756270789
@@ -1382,7 +1382,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1037100969
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2108,6 +2108,7 @@ MonoBehaviour:
   DragonAsleep: {fileID: 1455177009}
   DragonEating: {fileID: 993631314}
   budget: {fileID: 1182290305}
+  sandwich: {fileID: 1841956222}
 --- !u!4 &1239109047
 Transform:
   m_ObjectHideFlags: 0
@@ -3842,7 +3843,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 0
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -3858,7 +3859,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 665d863bea777ec47802674c39be813f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 0.01
+  speed: 0.1
   love: {fileID: 1794197048}
 --- !u!1 &1794197048
 GameObject:
@@ -4021,7 +4022,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 0
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -4037,9 +4038,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfdc68a236a15dd4284216a5f6f92a4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 0.01
+  speed: 0.1
   towel: {fileID: 1187562852}
-  DragonNeutral: {fileID: 2045528761}
   DragonDirty: {fileID: 1037100968}
   dirt:
   - {fileID: 349214104}
@@ -4130,7 +4130,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 0
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -4147,10 +4147,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 0.01
-  increaseFraction: 0.1
+  increaseFraction: 0.05
   sandwich: {fileID: 1841956222}
-  DragonNeutral: {fileID: 2045528761}
-  DragonEating: {fileID: 993631314}
   mouth: {fileID: 2037410428}
 --- !u!1 &1811834853
 GameObject:
@@ -4980,8 +4978,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -50, y: 20}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: -46.4, y: 24.5}
+  m_SizeDelta: {x: 17.0514, y: 17.0514}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2045528761
 GameObject:
@@ -5000,7 +4998,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2045528762
 RectTransform:
   m_ObjectHideFlags: 0

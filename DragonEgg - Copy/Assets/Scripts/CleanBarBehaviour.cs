@@ -9,9 +9,9 @@ public class CleanBarBehaviour : MonoBehaviour
     Slider slider;
     public GameObject towel;
     BoxCollider2D towelCollider;
-    public GameObject DragonNeutral;
     public GameObject DragonDirty;
     public Transform[] dirt = new Transform[2];
+    bool clean;
     // Start is called before the first frame update
     void Start()
     {
@@ -22,7 +22,14 @@ public class CleanBarBehaviour : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        slider.value -= speed * Time.deltaTime;
+        if (clean)
+        {
+            slider.value += speed * Time.deltaTime;
+        }
+        if (slider.value > 0.5)
+        {
+            DragonDirty.SetActive(false);
+        }
     }
     public void FillBar()
     {
@@ -32,14 +39,17 @@ public class CleanBarBehaviour : MonoBehaviour
             towel.transform.position = Input.mousePosition;
             if (towelCollider.OverlapPoint(dirt[0].position) || towelCollider.OverlapPoint(dirt[1].position))
             {
-                DragonDirty.SetActive(false);
-                DragonNeutral.SetActive(true);
-                slider.value = slider.maxValue;
+                clean = true;
+            }
+            else
+            {
+                clean = false;
             }
         }
     }
     public void StopCleaning()
     {
         towel.SetActive(false);
+        clean = false;
     }
 }
