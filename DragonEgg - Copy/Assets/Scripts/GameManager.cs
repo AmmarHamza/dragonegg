@@ -62,6 +62,8 @@ public class GameManager : MonoBehaviour
         if(foodSlider.value > 0.5 && loveSlider.value > 0.5 && playSlider.value > 0.5 && sleepSlider.value > 0.5 && cleanSlider.value > 0.5 && !DragonAsleep.activeInHierarchy)
         {
             DragonNeutral.SetActive(true);
+            DragonSad.SetActive(false);
+
         }
     }
 }

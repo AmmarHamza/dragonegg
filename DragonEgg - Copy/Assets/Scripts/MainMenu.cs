@@ -7,10 +7,11 @@ public class MainMenu : MonoBehaviour
 {
     public void StartGame()
     {
-        SceneManager.LoadScene("EggChoice");
+        SceneManager.LoadScene("EggChoiceEnglish");
     }
     public void SettingsScreen()
     {
-        SceneManager.LoadScene("Settings");
+        SceneManager.LoadScene("SettingsEnglish");
     }
+    
 }

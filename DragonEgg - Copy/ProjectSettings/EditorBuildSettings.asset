@@ -30,6 +30,15 @@ EditorBuildSettings:
     path: Assets/Scenes/Dragons/BlueDragon.unity
     guid: d125bfaaef95efb4a85acb8223b8447e
   - enabled: 1
+    path: Assets/Scenes/MainMenu/MainMenuSpanish.unity
+    guid: 94e39cbc7f36ac34ea36d873a20c6c3d
+  - enabled: 1
+    path: Assets/Scenes/Settings/SettingsSpanish.unity
+    guid: 987d89b671f125240b4b4307269a91b4
+  - enabled: 1
+    path: Assets/Scenes/EggChoice/EggChoiceSpanish.unity
+    guid: 8da808c114f302e4a83326ea18b74aaf
+  - enabled: 1
     path: Assets/Scenes/Dragons/RedDragon.unity
     guid: d514707f4939a8446bf278070675e7d1
   m_configObjects: {}
