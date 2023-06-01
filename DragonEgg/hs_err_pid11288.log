@@ -1,0 +1,263 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (malloc) failed to allocate 284016 bytes for Chunk::new
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   In 32 bit mode, the process size limit was hit
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Use 64 bit Java on a 64 bit OS
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (allocation.cpp:390), pid=11288, tid=0x0000000000001670
+#
+# JRE version: OpenJDK Runtime Environment (8.0) (build 1.8.0-adoptopenjdk-_2018_05_19_00_59-b00)
+# Java VM: OpenJDK 64-Bit Server VM (25.71-b00 mixed mode windows-amd64 compressed oops)
+# Failed to write core dump. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000000017752000):  JavaThread "C2 CompilerThread1" daemon [_thread_in_native, id=5744, stack(0x0000000018eb0000,0x0000000018fb0000)]
+
+Stack: [0x0000000018eb0000,0x0000000018fb0000]
+[error occurred during error reporting (printing stack bounds), id 0xc0000005]
+
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+
+
+Current CompileTask:
+C2:   3519 1763       4       java.io.DataInputStream::readUTF (501 bytes)
+
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+  0x0000000019c84000 JavaThread "Keep-Alive-Timer" daemon [_thread_blocked, id=8604, stack(0x000000001b9c0000,0x000000001bac0000)]
+  0x00000000190e1800 JavaThread "Service Thread" daemon [_thread_blocked, id=14760, stack(0x00000000194b0000,0x00000000195b0000)]
+  0x0000000017761000 JavaThread "C1 CompilerThread2" daemon [_thread_in_native, id=9468, stack(0x0000000018fb0000,0x00000000190b0000)]
+=>0x0000000017752000 JavaThread "C2 CompilerThread1" daemon [_thread_in_native, id=5744, stack(0x0000000018eb0000,0x0000000018fb0000)]
+  0x000000001774e800 JavaThread "C2 CompilerThread0" daemon [_thread_blocked, id=16316, stack(0x0000000018db0000,0x0000000018eb0000)]
+  0x000000001775e000 JavaThread "Attach Listener" daemon [_thread_blocked, id=6928, stack(0x0000000018cb0000,0x0000000018db0000)]
+  0x000000001775d000 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=11576, stack(0x0000000018bb0000,0x0000000018cb0000)]
+  0x000000001773e000 JavaThread "Finalizer" daemon [_thread_blocked, id=11392, stack(0x00000000189b0000,0x0000000018ab0000)]
+  0x0000000002c04800 JavaThread "Reference Handler" daemon [_thread_blocked, id=13376, stack(0x00000000188b0000,0x00000000189b0000)]
+  0x0000000002b14000 JavaThread "main" [_thread_in_Java, id=13060, stack(0x0000000002a10000,0x0000000002b10000)]
+
+Other Threads:
+  0x0000000017716800 VMThread [stack: 0x00000000187b0000,0x00000000188b0000] [id=6764]
+  0x00000000190f2000 WatcherThread [stack: 0x00000000195b0000,0x00000000196b0000] [id=13276]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap:
+ PSYoungGen      total 38400K, used 24673K [0x00000000d5e00000, 0x00000000d8880000, 0x0000000100000000)
+  eden space 33280K, 74% used [0x00000000d5e00000,0x00000000d76185c0,0x00000000d7e80000)
+  from space 5120K, 0% used [0x00000000d7e80000,0x00000000d7e80000,0x00000000d8380000)
+  to   space 5120K, 0% used [0x00000000d8380000,0x00000000d8380000,0x00000000d8880000)
+ ParOldGen       total 62976K, used 3083K [0x0000000081a00000, 0x0000000085780000, 0x00000000d5e00000)
+  object space 62976K, 4% used [0x0000000081a00000,0x0000000081d02db8,0x0000000085780000)
+ Metaspace       used 16599K, capacity 16934K, committed 17280K, reserved 1067008K
+  class space    used 1943K, capacity 2055K, committed 2176K, reserved 1048576K
+
+Card table byte_map: [0x0000000011fd0000,0x00000000123d0000] byte_map_base: 0x0000000011bc3000
+
+Marking Bits: (ParMarkBitMap*) 0x000000005acdbe50
+ Begin Bits: [0x0000000012a80000, 0x0000000014a18000)
+ End Bits:   [0x0000000014a18000, 0x00000000169b0000)
+
+Polling page: 0x0000000001040000
+
+CodeCache: size=245760Kb used=5928Kb max_used=5928Kb free=239831Kb
+ bounds [0x0000000002c10000, 0x00000000031f0000, 0x0000000011c10000]
+ total_blobs=2232 nmethods=1813 adapters=332
+ compilation: enabled
+
+Compilation events (10 events):
+Event: 3.504 Thread 0x0000000017761000 1809       3       com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl$ElementStack::nextElement (129 bytes)
+Event: 3.505 Thread 0x0000000017761000 nmethod 1809 0x00000000031c7650 code [0x00000000031c7800, 0x00000000031c7fa8]
+Event: 3.505 Thread 0x0000000017761000 1810       3       com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl::checkDepth (100 bytes)
+Event: 3.505 Thread 0x000000001774e800 1811       4       com.sun.org.apache.xerces.internal.xni.QName::setValues (33 bytes)
+Event: 3.506 Thread 0x000000001774e800 nmethod 1811 0x00000000031ce850 code [0x00000000031ce980, 0x00000000031cea18]
+Event: 3.507 Thread 0x0000000017761000 nmethod 1810 0x00000000031d72d0 code [0x00000000031d7580, 0x00000000031d8dc8]
+Event: 3.511 Thread 0x0000000017761000 1812       3       com.sun.org.apache.xerces.internal.util.XMLChar::isNCNameStart (23 bytes)
+Event: 3.511 Thread 0x0000000017761000 nmethod 1812 0x00000000031d6e90 code [0x00000000031d7000, 0x00000000031d71f0]
+Event: 3.515 Thread 0x000000001774e800 1813       4       com.sun.org.apache.xerces.internal.utils.XMLSecurityManager::isOverLimit (111 bytes)
+Event: 3.517 Thread 0x0000000017761000 1814   !   3       com.sun.org.apache.xerces.internal.utils.SecuritySupport::readJAXPProperty (171 bytes)
+
+GC Heap History (4 events):
+Event: 1.452 GC heap before
+{Heap before GC invocations=1 (full 0):
+ PSYoungGen      total 38400K, used 16689K [0x00000000d5e00000, 0x00000000d8880000, 0x0000000100000000)
+  eden space 33280K, 50% used [0x00000000d5e00000,0x00000000d6e4c728,0x00000000d7e80000)
+  from space 5120K, 0% used [0x00000000d8380000,0x00000000d8380000,0x00000000d8880000)
+  to   space 5120K, 0% used [0x00000000d7e80000,0x00000000d7e80000,0x00000000d8380000)
+ ParOldGen       total 87552K, used 0K [0x0000000081a00000, 0x0000000086f80000, 0x00000000d5e00000)
+  object space 87552K, 0% used [0x0000000081a00000,0x0000000081a00000,0x0000000086f80000)
+ Metaspace       used 10923K, capacity 11130K, committed 11264K, reserved 1064960K
+  class space    used 1332K, capacity 1433K, committed 1536K, reserved 1048576K
+Event: 1.460 GC heap after
+Heap after GC invocations=1 (full 0):
+ PSYoungGen      total 38400K, used 3189K [0x00000000d5e00000, 0x00000000d8880000, 0x0000000100000000)
+  eden space 33280K, 0% used [0x00000000d5e00000,0x00000000d5e00000,0x00000000d7e80000)
+  from space 5120K, 62% used [0x00000000d7e80000,0x00000000d819d628,0x00000000d8380000)
+  to   space 5120K, 0% used [0x00000000d8380000,0x00000000d8380000,0x00000000d8880000)
+ ParOldGen       total 87552K, used 80K [0x0000000081a00000, 0x0000000086f80000, 0x00000000d5e00000)
+  object space 87552K, 0% used [0x0000000081a00000,0x0000000081a14010,0x0000000086f80000)
+ Metaspace       used 10923K, capacity 11130K, committed 11264K, reserved 1064960K
+  class space    used 1332K, capacity 1433K, committed 1536K, reserved 1048576K
+}
+Event: 1.460 GC heap before
+{Heap before GC invocations=2 (full 1):
+ PSYoungGen      total 38400K, used 3189K [0x00000000d5e00000, 0x00000000d8880000, 0x0000000100000000)
+  eden space 33280K, 0% used [0x00000000d5e00000,0x00000000d5e00000,0x00000000d7e80000)
+  from space 5120K, 62% used [0x00000000d7e80000,0x00000000d819d628,0x00000000d8380000)
+  to   space 5120K, 0% used [0x00000000d8380000,0x00000000d8380000,0x00000000d8880000)
+ ParOldGen       total 87552K, used 80K [0x0000000081a00000, 0x0000000086f80000, 0x00000000d5e00000)
+  object space 87552K, 0% used [0x0000000081a00000,0x0000000081a14010,0x0000000086f80000)
+ Metaspace       used 10923K, capacity 11130K, committed 11264K, reserved 1064960K
+  class space    used 1332K, capacity 1433K, committed 1536K, reserved 1048576K
+Event: 1.487 GC heap after
+Heap after GC invocations=2 (full 1):
+ PSYoungGen      total 38400K, used 0K [0x00000000d5e00000, 0x00000000d8880000, 0x0000000100000000)
+  eden space 33280K, 0% used [0x00000000d5e00000,0x00000000d5e00000,0x00000000d7e80000)
+  from space 5120K, 0% used [0x00000000d7e80000,0x00000000d7e80000,0x00000000d8380000)
+  to   space 5120K, 0% used [0x00000000d8380000,0x00000000d8380000,0x00000000d8880000)
+ ParOldGen       total 62976K, used 3083K [0x0000000081a00000, 0x0000000085780000, 0x00000000d5e00000)
+  object space 62976K, 4% used [0x0000000081a00000,0x0000000081d02db8,0x0000000085780000)
+ Metaspace       used 10923K, capacity 11130K, committed 11264K, reserved 1062912K
+  class space    used 1332K, capacity 1433K, committed 1536K, reserved 1048576K
+}
+
+Deoptimization events (10 events):
+Event: 1.363 Thread 0x0000000002b14000 Uncommon trap: reason=class_check action=maybe_recompile pc=0x0000000002eeda38 method=java.io.FilterInputStream.read()I @ 4
+Event: 1.535 Thread 0x0000000002b14000 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000000002e36c84 method=java.lang.AbstractStringBuilder.append(Ljava/lang/String;)Ljava/lang/AbstractStringBuilder; @ 1
+Event: 2.125 Thread 0x0000000002b14000 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000000002eb5f34 method=java.util.HashMap.putVal(ILjava/lang/Object;Ljava/lang/Object;ZZ)Ljava/lang/Object; @ 236
+Event: 2.230 Thread 0x0000000002b14000 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000000002d2a340 method=java.lang.CharacterData.of(I)Ljava/lang/CharacterData; @ 4
+Event: 2.770 Thread 0x0000000002b14000 Uncommon trap: reason=unstable_if action=reinterpret pc=0x00000000030cf530 method=java.io.ByteArrayInputStream.read([BII)I @ 63
+Event: 2.793 Thread 0x0000000002b14000 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000000003036c54 method=java.lang.CharacterDataLatin1.digit(II)I @ 82
+Event: 3.005 Thread 0x0000000002b14000 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000000002e5773c method=java.lang.CharacterDataLatin1.isWhitespace(I)Z @ 14
+Event: 3.042 Thread 0x0000000002b14000 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000000002f945b4 method=java.lang.String.indexOf([CII[CIII)I @ 27
+Event: 3.141 Thread 0x0000000002b14000 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000000002de7f48 method=java.lang.String.startsWith(Ljava/lang/String;I)Z @ 25
+Event: 3.162 Thread 0x0000000002b14000 Uncommon trap: reason=unstable_if action=reinterpret pc=0x000000000315d5b0 method=java.util.Arrays.equals([B[B)Z @ 12
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (10 events):
+Event: 1.898 Thread 0x0000000002b14000 Exception <a 'sun/nio/fs/WindowsException'> (0x00000000d6409288) thrown at [C:\Users\jenkins\workspace\openjdk8_build_x86-64_windows\openjdk\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 1.898 Thread 0x0000000002b14000 Exception <a 'sun/nio/fs/WindowsException'> (0x00000000d6409968) thrown at [C:\Users\jenkins\workspace\openjdk8_build_x86-64_windows\openjdk\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 1.898 Thread 0x0000000002b14000 Exception <a 'sun/nio/fs/WindowsException'> (0x00000000d640a2a0) thrown at [C:\Users\jenkins\workspace\openjdk8_build_x86-64_windows\openjdk\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 1.898 Thread 0x0000000002b14000 Exception <a 'sun/nio/fs/WindowsException'> (0x00000000d640abb8) thrown at [C:\Users\jenkins\workspace\openjdk8_build_x86-64_windows\openjdk\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 1.898 Thread 0x0000000002b14000 Exception <a 'sun/nio/fs/WindowsException'> (0x00000000d640b2a8) thrown at [C:\Users\jenkins\workspace\openjdk8_build_x86-64_windows\openjdk\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 1.899 Thread 0x0000000002b14000 Exception <a 'sun/nio/fs/WindowsException'> (0x00000000d640bcb8) thrown at [C:\Users\jenkins\workspace\openjdk8_build_x86-64_windows\openjdk\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 1.899 Thread 0x0000000002b14000 Exception <a 'sun/nio/fs/WindowsException'> (0x00000000d640d100) thrown at [C:\Users\jenkins\workspace\openjdk8_build_x86-64_windows\openjdk\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 1.899 Thread 0x0000000002b14000 Exception <a 'sun/nio/fs/WindowsException'> (0x00000000d640d7f8) thrown at [C:\Users\jenkins\workspace\openjdk8_build_x86-64_windows\openjdk\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 3.162 Thread 0x0000000002b14000 Implicit null exception at 0x000000000315d458 to 0x000000000315d59d
+Event: 3.430 Thread 0x0000000002b14000 Exception <a 'java/lang/ClassNotFoundException': com/sun/org/glassfish/hk2/osgiresourcelocator/ServiceLoader> (0x00000000d74438f0) thrown at [C:\Users\jenkins\workspace\openjdk8_build_x86-64_windows\openjdk\hotspot\src\share\vm\classfile\systemDictionary.
+
+Events (10 events):
+Event: 3.434 loading class com/android/repository/api/RemoteListSourceProvider$GenericSite
+Event: 3.434 loading class com/android/repository/api/RemoteListSourceProvider$GenericSite done
+Event: 3.437 loading class sun/reflect/generics/tree/BottomSignature
+Event: 3.437 loading class sun/reflect/generics/tree/BottomSignature done
+Event: 3.437 loading class sun/reflect/generics/tree/Wildcard
+Event: 3.437 loading class sun/reflect/generics/tree/Wildcard done
+Event: 3.437 loading class sun/reflect/generics/reflectiveObjects/WildcardTypeImpl
+Event: 3.437 loading class sun/reflect/generics/reflectiveObjects/WildcardTypeImpl done
+Event: 3.438 loading class sun/reflect/generics/tree/VoidDescriptor
+Event: 3.438 loading class sun/reflect/generics/tree/VoidDescriptor done
+
+
+Dynamic libraries:
+0x00007ff7c8b20000 - 0x00007ff7c8b55000 	D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin\java.exe
+0x00007ffadbe50000 - 0x00007ffadc048000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ffadb7b0000 - 0x00007ffadb86f000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ffad96c0000 - 0x00007ffad99b6000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ffada0e0000 - 0x00007ffada18f000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ffadb3b0000 - 0x00007ffadb44e000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ffadb310000 - 0x00007ffadb3ac000 	C:\WINDOWS\System32\sechost.dll
+0x00007ffadbce0000 - 0x00007ffadbe06000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ffada190000 - 0x00007ffada32d000 	C:\WINDOWS\System32\USER32.dll
+0x00007ffad9d20000 - 0x00007ffad9d42000 	C:\WINDOWS\System32\win32u.dll
+0x00007ffada510000 - 0x00007ffada53c000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ffad9bb0000 - 0x00007ffad9cc5000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ffad9a30000 - 0x00007ffad9acd000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ffad95c0000 - 0x00007ffad96c0000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ffac48f0000 - 0x00007ffac4b8a000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.1110_none_60b5254171f9507e\COMCTL32.dll
+0x00007ffadb2e0000 - 0x00007ffadb310000 	C:\WINDOWS\System32\IMM32.DLL
+0x000000005ad60000 - 0x000000005ae32000 	D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\jre\bin\msvcr100.dll
+0x000000005a510000 - 0x000000005ad59000 	D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\jre\bin\server\jvm.dll
+0x00007ffada810000 - 0x00007ffada818000 	C:\WINDOWS\System32\PSAPI.DLL
+0x00007ffac2e00000 - 0x00007ffac2e09000 	C:\WINDOWS\SYSTEM32\WSOCK32.dll
+0x00007ffac6d50000 - 0x00007ffac6d5a000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ffadb190000 - 0x00007ffadb1fb000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ffac6d60000 - 0x00007ffac6d87000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ffaca450000 - 0x00007ffaca45f000 	D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\jre\bin\verify.dll
+0x00007ffac90a0000 - 0x00007ffac90c9000 	D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\jre\bin\java.dll
+0x00007ffac1c20000 - 0x00007ffac1c36000 	D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\jre\bin\zip.dll
+0x00007ffada820000 - 0x00007ffadaf64000 	C:\WINDOWS\System32\SHELL32.dll
+0x00007ffad75f0000 - 0x00007ffad7d83000 	C:\WINDOWS\SYSTEM32\windows.storage.dll
+0x00007ffadb450000 - 0x00007ffadb7a4000 	C:\WINDOWS\System32\combase.dll
+0x00007ffad8f90000 - 0x00007ffad8fbe000 	C:\WINDOWS\SYSTEM32\Wldp.dll
+0x00007ffada460000 - 0x00007ffada50d000 	C:\WINDOWS\System32\SHCORE.dll
+0x00007ffadb120000 - 0x00007ffadb175000 	C:\WINDOWS\System32\shlwapi.dll
+0x00007ffad9470000 - 0x00007ffad948f000 	C:\WINDOWS\SYSTEM32\profapi.dll
+0x00007ffac0ac0000 - 0x00007ffac0ada000 	D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\jre\bin\net.dll
+0x00007ffad8cf0000 - 0x00007ffad8d5a000 	C:\WINDOWS\system32\mswsock.dll
+0x00007ffac0aa0000 - 0x00007ffac0ab1000 	D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\jre\bin\nio.dll
+0x00007ffac09c0000 - 0x00007ffac09e4000 	D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\jre\bin\sunec.dll
+0x00007ffad8ee0000 - 0x00007ffad8ef8000 	C:\WINDOWS\SYSTEM32\CRYPTSP.dll
+0x00007ffad85a0000 - 0x00007ffad85d4000 	C:\WINDOWS\system32\rsaenh.dll
+0x00007ffad9ad0000 - 0x00007ffad9af7000 	C:\WINDOWS\System32\bcrypt.dll
+0x00007ffad93f0000 - 0x00007ffad941e000 	C:\WINDOWS\SYSTEM32\USERENV.dll
+0x00007ffad9530000 - 0x00007ffad95b2000 	C:\WINDOWS\System32\bcryptprimitives.dll
+0x00007ffad8f00000 - 0x00007ffad8f0c000 	C:\WINDOWS\SYSTEM32\CRYPTBASE.dll
+0x00007ffad8990000 - 0x00007ffad89cc000 	C:\WINDOWS\SYSTEM32\IPHLPAPI.DLL
+0x00007ffada5c0000 - 0x00007ffada5c8000 	C:\WINDOWS\System32\NSI.dll
+0x00007ffacd8e0000 - 0x00007ffacd8f7000 	C:\WINDOWS\SYSTEM32\dhcpcsvc6.DLL
+0x00007ffacd9c0000 - 0x00007ffacd9dd000 	C:\WINDOWS\SYSTEM32\dhcpcsvc.DLL
+0x00007ffad8a20000 - 0x00007ffad8aeb000 	C:\WINDOWS\SYSTEM32\DNSAPI.dll
+0x00007ffac9120000 - 0x00007ffac912b000 	D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\jre\bin\sunmscapi.dll
+0x00007ffad9d50000 - 0x00007ffad9eae000 	C:\WINDOWS\System32\CRYPT32.dll
+0x000000005b350000 - 0x000000005b376000 	C:\Program Files\Bonjour\mdnsNSP.dll
+0x00007ffacfe90000 - 0x00007ffacfe9a000 	C:\Windows\System32\rasadhlp.dll
+0x00007ffaca980000 - 0x00007ffacaa02000 	C:\WINDOWS\System32\fwpuclnt.dll
+
+VM Arguments:
+jvm_args: -Dfile.encoding=UTF-8 -Dcom.android.sdklib.toolsdir=D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\\.. 
+java_command: com.android.sdklib.tool.sdkmanager.SdkManagerCli --list
+java_class_path (initial): D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\dvlib-26.0.0-dev.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\jimfs-1.1.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\jsr305-1.3.9.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\repository-26.0.0-dev.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\j2objc-annotations-1.1.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\layoutlib-api-26.0.0-dev.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\gson-2.3.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\httpcore-4.2.5.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\commons-logging-1.1.1.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\commons-compress-1.12.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\annotations-26.0.0-dev.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\error_prone_annotations-2.0.18.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\animal-sniffer-annotations-1.14.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\httpclient-4.2.6.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\commons-codec-1.6.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\common-26.0.0-dev.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\kxml2-2.3.0.jar;D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\tools\bin\..\lib\httpmime-4.1.jar;D:\Unity1
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+JAVA_HOME=D:\Unity19\2021.3.26f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK
+JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8
+PATH=C:\ProgramData\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Wolfram Research\WolframScript\;C:\Program Files\dotnet\;D:\Git\cmd;C:\Users\Ammar\AppData\Local\Microsoft\WindowsApps;;C:\Users\Ammar\.dotnet\tools
+USERNAME=Ammar
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 69 Stepping 1, GenuineIntel
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows 10.0 , 64 bit Build 19041 (10.0.19041.2913)
+
+CPU:total 4 (initial active 4) (2 cores per cpu, 2 threads per core) family 6 model 69 stepping 1, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, avx2, aes, clmul, erms, lzcnt, ht, tsc, tscinvbit, bmi1, bmi2
+
+Memory: 4k page, physical 8278296k(724656k free), swap 11369252k(4124k free)
+
+vm_info: OpenJDK 64-Bit Server VM (25.71-b00) for windows-amd64 JRE (1.8.0-adoptopenjdk-_2018_05_19_00_59-b00), built on May 19 2018 01:02:12 by "jenkins" with MS VC++ 10.0 (VS2010)
+
+time: Mon May 29 22:28:07 2023
+elapsed time: 3 seconds (0d 0h 0m 3s)
+
